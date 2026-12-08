@@ -164,6 +164,100 @@
       margin-top: 6px;
     }
 
+    .goal-input:focus, .horizon-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    /* Circular Consistency Tracker */
+    .consistency-ring-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--teal-soft));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-svg {
+      width: 96px;
+      height: 96px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(79, 70, 229, 0.14);
+      stroke-width: 8;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .ring-pct {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ring-sub {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .consistency-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .consistency-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .consistency-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .target-horizon-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
     .timer-ring-wrap {
       display: flex;
       flex-direction: column;
@@ -238,6 +332,23 @@
       cursor: pointer;
     }
 
+    .btn-dashed {
+      width: 100%;
+      border: 1.5px dashed var(--primary);
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 14px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-dashed:active { transform: scale(0.98); }
+
     .btn-primary:active, .btn-secondary:active { transform: scale(0.97); }
 
     .grid-2 {
@@ -286,6 +397,20 @@
       background: var(--teal-soft);
       text-decoration: line-through;
       color: var(--muted);
+    }
+
+    .custom-step-builder {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .custom-step-builder.open {
+      display: block;
+      animation: fadeSlideUp 0.2s ease;
     }
 
     .toggle-switch-row {
@@ -403,7 +528,7 @@
       <button class="icon-btn" onclick="openSettings()" aria-label="Settings">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l-.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
       </button>
     </header>
@@ -412,7 +537,7 @@
     <section id="view-focus" class="view-panel active">
       <div class="goal-banner">
         <div class="section-kicker">Centre Goal</div>
-        <input id="centreGoalInput" class="goal-input" type="text" placeholder="What is your core goal right now?" oninput="saveState()" />
+        <input id="centreGoalInput" class="goal-input" type="text" placeholder="What is your core goal right now?" oninput="syncInputs()" />
       </div>
 
       <div class="card">
@@ -443,23 +568,53 @@
     <!-- TAB 2: GOALS -->
     <section id="view-goals" class="view-panel">
       <div class="card">
+        <div class="section-kicker">Consistency Progress Toward Target</div>
+        <div class="consistency-ring-card">
+          <div class="ring-wrapper">
+            <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+              <circle id="consistencyRingCircle" class="ring-progress" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+            </svg>
+            <div class="ring-center">
+              <div id="consistencyPercentText" class="ring-pct">0%</div>
+              <div class="ring-sub">Reached</div>
+            </div>
+          </div>
+          <div class="consistency-meta">
+            <div class="consistency-title" id="consistencyTargetTitle">Target Progress</div>
+            <div class="consistency-desc" id="consistencySummaryText">Check off consistent habits below to see how close you are.</div>
+            <label for="consistencyHorizonSelect" style="font-size:11px; font-weight:700; color:var(--muted);">Tracking against: </label>
+            <select id="consistencyHorizonSelect" class="target-horizon-select" onchange="changeConsistencyHorizon(this.value)">
+              <option value="daily">Daily Target</option>
+              <option value="weekly" selected>Weekly Target</option>
+              <option value="monthly">Monthly Target</option>
+              <option value="yearly">Yearly Target</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-kicker">Consistency Checklist (<span id="consistencyChecklistCount">0/0</span>)</div>
+        <div id="consistencyChecklist"></div>
+      </div>
+
+      <div class="card">
         <div class="section-kicker">Multi-Horizon Targets</div>
         <div class="grid-2">
           <div class="horizon-box">
             <div class="horizon-label">Daily Target</div>
-            <input id="targetDaily" class="horizon-input" type="text" oninput="saveState()" />
+            <input id="targetDaily" class="horizon-input" type="text" oninput="syncInputs()" />
           </div>
           <div class="horizon-box">
             <div class="horizon-label">Weekly Target</div>
-            <input id="targetWeekly" class="horizon-input" type="text" oninput="saveState()" />
+            <input id="targetWeekly" class="horizon-input" type="text" oninput="syncInputs()" />
           </div>
           <div class="horizon-box">
             <div class="horizon-label">Monthly Target</div>
-            <input id="targetMonthly" class="horizon-input" type="text" oninput="saveState()" />
+            <input id="targetMonthly" class="horizon-input" type="text" oninput="syncInputs()" />
           </div>
           <div class="horizon-box">
             <div class="horizon-label">Yearly Target</div>
-            <input id="targetYearly" class="horizon-input" type="text" oninput="saveState()" />
+            <input id="targetYearly" class="horizon-input" type="text" oninput="syncInputs()" />
           </div>
         </div>
       </div>
@@ -471,6 +626,25 @@
         <div class="section-kicker">ADHD & Fracture-Safe Micro-Steps</div>
         <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">Low-friction, zero-strain steps designed for scattered focus and physical recovery.</p>
         <div id="adhdStepsList"></div>
+
+        <div id="customAdhdBuilder" class="custom-step-builder">
+          <div class="section-kicker" style="margin-bottom:4px;">New Custom ADHD Step</div>
+          <div style="display:flex; gap:8px;">
+            <input
+              id="customAdhdStepInput"
+              class="goal-input"
+              style="margin-top:0;"
+              type="text"
+              placeholder="e.g., Put phone in another room for 5 mins"
+              onkeydown="if(event.key==='Enter')addCustomAdhdStep()"
+            />
+            <button class="btn-primary" style="flex:0 0 auto; padding:0 14px;" onclick="addCustomAdhdStep()">Save</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-dashed" onclick="toggleCustomAdhdBuilder()">
+          + Make Custom ADHD Step
+        </button>
       </div>
     </section>
 
@@ -490,7 +664,14 @@
       <div class="card">
         <div class="section-kicker">Distraction & Motivation Notes</div>
         <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <input id="newNoteInput" class="goal-input" style="margin-top:0;" type="text" placeholder="Write a reminder when distracted or mid-session..." />
+          <input
+            id="newNoteInput"
+            class="goal-input"
+            style="margin-top:0;"
+            type="text"
+            placeholder="Write a reminder when distracted or mid-session..."
+            onkeydown="if(event.key==='Enter')addNote()"
+          />
           <button class="btn-primary" style="flex:0 0 auto; padding:0 14px;" onclick="addNote()">Add</button>
         </div>
         <div id="notesList"></div>
@@ -559,6 +740,13 @@
       'Review weekly target alignment'
     ];
 
+    const CONSISTENCY_ITEMS = [
+      'Showed up today even when motivation felt low',
+      'Completed at least one focused block without guilt',
+      'Stayed aligned with my target instead of starting over',
+      'Protected energy & avoided burnout today'
+    ];
+
     const ADHD_FRACTURE_STEPS = [
       'Step 1: Sit comfortably in a supportive chair without straining any injured limb',
       'Step 2: Place water and your book/device within easy reach on a stable surface',
@@ -574,11 +762,15 @@
       weekly: 'Hit 5/7 consistent days',
       monthly: 'Finish core study/project milestone',
       yearly: 'Transform habits & complete major goal',
+      consistencyHorizon: 'weekly',
+      consistencyChecked: [],
       mood: 'Energized',
       bw: false,
       sound: true,
       midNote: true,
       checkedIds: [],
+      adhdCheckedIds: [],
+      customAdhdSteps: [],
       notes: [
         'One small step beats zero steps. Return to the current task.',
         'You do not have to finish everything tonight—just stay present for this block.'
@@ -606,15 +798,24 @@
       } catch (e) {}
     }
 
-    function saveState() {
+    function syncInputs() {
       state.goal = document.getElementById('centreGoalInput').value;
       state.daily = document.getElementById('targetDaily').value;
       state.weekly = document.getElementById('targetWeekly').value;
       state.monthly = document.getElementById('targetMonthly').value;
       state.yearly = document.getElementById('targetYearly').value;
+      persistOnly();
+      updateConsistencyBannerText();
+    }
+
+    function persistOnly() {
       state.sound = document.getElementById('soundToggle').checked;
       state.midNote = document.getElementById('midNoteToggle').checked;
       localStorage.setItem('regainPulsePlayStoreV1', JSON.stringify(state));
+    }
+
+    function saveState() {
+      syncInputs();
       renderAll();
     }
 
@@ -628,11 +829,75 @@
       document.getElementById('targetWeekly').value = state.weekly;
       document.getElementById('targetMonthly').value = state.monthly;
       document.getElementById('targetYearly').value = state.yearly;
+      document.getElementById('consistencyHorizonSelect').value = state.consistencyHorizon || 'weekly';
       document.getElementById('bwToggle').checked = state.bw;
       document.getElementById('soundToggle').checked = state.sound;
       document.getElementById('midNoteToggle').checked = state.midNote;
       document.body.classList.toggle('bw-mode', state.bw);
       renderAll();
+    }
+
+    function changeConsistencyHorizon(horizon) {
+      state.consistencyHorizon = horizon;
+      persistOnly();
+      renderConsistencyTracker();
+    }
+
+    function updateConsistencyBannerText() {
+      const horizon = state.consistencyHorizon || 'weekly';
+      const labels = {
+        daily: 'Daily Target',
+        weekly: 'Weekly Target',
+        monthly: 'Monthly Target',
+        yearly: 'Yearly Target'
+      };
+      const targetText = (state[horizon] || '').trim();
+      document.getElementById('consistencyTargetTitle').textContent =
+        targetText ? `${labels[horizon]}: ${targetText}` : `${labels[horizon]} Consistency`;
+    }
+
+    function renderConsistencyTracker() {
+      updateConsistencyBannerText();
+      const listEl = document.getElementById('consistencyChecklist');
+      listEl.innerHTML = '';
+
+      let checkedCount = 0;
+      CONSISTENCY_ITEMS.forEach((label, idx) => {
+        const id = 'cons_' + idx;
+        const isDone = state.consistencyChecked.includes(id);
+        if (isDone) checkedCount++;
+
+        const div = document.createElement('div');
+        div.className = 'check-item' + (isDone ? ' done' : '');
+        div.innerHTML = `<input type="checkbox" ${isDone ? 'checked' : ''} /><span>${label}</span>`;
+        div.onclick = () => {
+          if (state.consistencyChecked.includes(id)) {
+            state.consistencyChecked = state.consistencyChecked.filter(x => x !== id);
+          } else {
+            state.consistencyChecked.push(id);
+            playChime(659.25, 0.14);
+          }
+          persistOnly();
+          renderConsistencyTracker();
+        };
+        listEl.appendChild(div);
+      });
+
+      const total = CONSISTENCY_ITEMS.length;
+      const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+      const circumference = 2 * Math.PI * 40; // ~251.33
+      const offset = circumference - (pct / 100) * circumference;
+
+      const circle = document.getElementById('consistencyRingCircle');
+      circle.style.strokeDasharray = circumference.toFixed(1);
+      circle.style.strokeDashoffset = offset.toFixed(1);
+
+      document.getElementById('consistencyPercentText').textContent = `${pct}%`;
+      document.getElementById('consistencyChecklistCount').textContent = `${checkedCount}/${total}`;
+      document.getElementById('consistencySummaryText').textContent =
+        pct === 100
+          ? `100% consistent today (${state.streak}d streak) — strong momentum toward your target!`
+          : `You have reached ${pct}% of today’s consistency checks across your ${state.streak}d streak.`;
     }
 
     function renderAll() {
@@ -658,15 +923,62 @@
             state.checkedIds.push(id);
             playChime(659.25, 0.14);
           }
-          saveState();
+          persistOnly();
+          renderAll();
         };
         listEl.appendChild(div);
       });
 
       document.getElementById('checklistCountLabel').textContent = `${doneCount}/${tasks.length}`;
 
+      renderConsistencyTracker();
+
       const adhdEl = document.getElementById('adhdStepsList');
-      adhdEl.innerHTML = ADHD_FRACTURE_STEPS.map(s => `<div class="check-item"><span>${s}</span></div>`).join('');
+      const allAdhdSteps = [
+        ...ADHD_FRACTURE_STEPS.map((text, idx) => ({ id: 'adhd_base_' + idx, text, custom: false })),
+        ...state.customAdhdSteps.map((text, idx) => ({ id: 'adhd_custom_' + idx, text, custom: true, customIdx: idx }))
+      ];
+
+      adhdEl.innerHTML = '';
+      allAdhdSteps.forEach((step) => {
+        const isDone = state.adhdCheckedIds.includes(step.id);
+        const row = document.createElement('div');
+        row.className = 'check-item' + (isDone ? ' done' : '');
+        row.style.justifyContent = 'space-between';
+
+        const left = document.createElement('div');
+        left.style.display = 'flex';
+        left.style.alignItems = 'center';
+        left.style.gap = '10px';
+        left.style.flex = '1';
+        left.innerHTML = `<input type="checkbox" ${isDone ? 'checked' : ''} /><span>${step.text}</span>`;
+        left.onclick = () => {
+          if (state.adhdCheckedIds.includes(step.id)) {
+            state.adhdCheckedIds = state.adhdCheckedIds.filter(x => x !== step.id);
+          } else {
+            state.adhdCheckedIds.push(step.id);
+            playChime(659.25, 0.14);
+          }
+          persistOnly();
+          renderAll();
+        };
+
+        row.appendChild(left);
+
+        if (step.custom) {
+          const delBtn = document.createElement('button');
+          delBtn.className = 'pill-btn';
+          delBtn.style.textDecoration = 'none';
+          delBtn.textContent = 'Delete';
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            deleteCustomAdhdStep(step.customIdx);
+          };
+          row.appendChild(delBtn);
+        }
+
+        adhdEl.appendChild(row);
+      });
 
       document.getElementById('moodSuggestion').textContent = `${state.mood}: ${MOOD_ADVICE[state.mood] || ''}`;
 
@@ -679,11 +991,39 @@
       `).join('');
     }
 
+    function toggleCustomAdhdBuilder() {
+      const builder = document.getElementById('customAdhdBuilder');
+      builder.classList.toggle('open');
+      if (builder.classList.contains('open')) {
+        document.getElementById('customAdhdStepInput').focus();
+      }
+    }
+
+    function addCustomAdhdStep() {
+      const input = document.getElementById('customAdhdStepInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.customAdhdSteps.push(val);
+      input.value = '';
+      playChime(783.99, 0.15);
+      persistOnly();
+      renderAll();
+    }
+
+    function deleteCustomAdhdStep(index) {
+      state.customAdhdSteps.splice(index, 1);
+      state.adhdCheckedIds = state.adhdCheckedIds.filter(id => !id.startsWith('adhd_custom_'));
+      persistOnly();
+      renderAll();
+    }
+
     function incrementStreak() {
       state.streak += 1;
       state.checkedIds = [];
+      state.consistencyChecked = [];
       playChime(783.99, 0.2);
-      saveState();
+      persistOnly();
+      renderAll();
     }
 
     function switchTab(tabName, btn) {
@@ -699,7 +1039,7 @@
     function toggleBW(enabled) {
       state.bw = enabled;
       document.body.classList.toggle('bw-mode', enabled);
-      saveState();
+      persistOnly();
     }
 
     function setTimerPreset(mins, btn) {
@@ -775,7 +1115,8 @@
       state.mood = mood;
       btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      saveState();
+      persistOnly();
+      renderAll();
     }
 
     function addNote() {
@@ -784,12 +1125,14 @@
       if (!val) return;
       state.notes.unshift(val);
       input.value = '';
-      saveState();
+      persistOnly();
+      renderAll();
     }
 
     function deleteNote(index) {
       state.notes.splice(index, 1);
-      saveState();
+      persistOnly();
+      renderAll();
     }
 
     if ('serviceWorker' in navigator) {
