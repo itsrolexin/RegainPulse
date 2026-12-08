@@ -1,4 +1,4 @@
-const CACHE_NAME = 'regain-pulse-v1';
+const CACHE_NAME = 'regain-pulse-v2';
 const ASSETS = [
   './',
   './index.html',
