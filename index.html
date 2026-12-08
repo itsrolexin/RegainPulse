@@ -36,6 +36,10 @@
       --font-mono: 'JetBrains Mono', monospace;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body.bw-mode {
       filter: grayscale(100%) contrast(1.04);
       --primary: #111827;
@@ -82,6 +86,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding: 8px 4px 16px;
     }
 
@@ -89,6 +94,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-title {
@@ -104,17 +110,33 @@
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      flex-shrink: 0;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      display: grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.16s ease, background 0.16s ease;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
     }
 
     .icon-btn:active { transform: scale(0.95); }
@@ -164,9 +186,72 @@
       margin-top: 6px;
     }
 
-    .goal-input:focus, .horizon-input:focus {
+    .goal-input:focus, .horizon-input:focus, .target-days-input:focus {
       outline: 2px solid var(--primary);
       outline-offset: 1px;
+    }
+
+    .goal-progress-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .goal-progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .goal-days-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .target-days-select, .target-days-input {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .target-days-input {
+      width: 64px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.14);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+      transition: width 0.35s ease;
+    }
+
+    .goal-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     /* Circular Consistency Tracker */
@@ -341,9 +426,9 @@
       font-family: var(--font-display);
       font-size: 13.5px;
       font-weight: 700;
-      padding: 12px 14px;
+      padding: 11px 14px;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 8px;
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
@@ -525,8 +610,8 @@
           <div class="brand-sub" id="streakSubtitle">Streak: <span class="mono-num" id="streakDays">1</span>d consistent</div>
         </div>
       </div>
-      <button class="icon-btn" onclick="openSettings()" aria-label="Settings">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="icon-btn" onclick="openSettings()" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
         </svg>
@@ -538,6 +623,32 @@
       <div class="goal-banner">
         <div class="section-kicker">Centre Goal</div>
         <input id="centreGoalInput" class="goal-input" type="text" placeholder="What is your core goal right now?" oninput="syncInputs()" />
+
+        <div class="goal-progress-wrap">
+          <div class="goal-progress-header">
+            <span style="font-weight:700; color:var(--text);">Target Days Progress</span>
+            <div class="goal-days-controls">
+              <label for="goalTargetPreset" style="font-size:11px; font-weight:700; color:var(--muted);">Target:</label>
+              <select id="goalTargetPreset" class="target-days-select" onchange="handleTargetPresetChange(this.value)">
+                <option value="7">7 days</option>
+                <option value="14">14 days</option>
+                <option value="21">21 days</option>
+                <option value="30" selected>30 days</option>
+                <option value="60">60 days</option>
+                <option value="90">90 days</option>
+                <option value="custom">Custom</option>
+              </select>
+              <input id="goalTargetDaysInput" class="target-days-input" type="number" min="1" max="3650" value="30" aria-label="Target days" oninput="updateGoalTargetDays(this.value)" />
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="centreGoalProgressBar" class="progress-fill"></div>
+          </div>
+          <div class="goal-progress-meta">
+            <span id="centreGoalProgressLabel">Day 1 / 30 days</span>
+            <span id="centreGoalProgressPct" class="mono-num">3%</span>
+          </div>
+        </div>
       </div>
 
       <div class="card">
@@ -593,11 +704,38 @@
           </div>
         </div>
 
-        <div class="section-kicker">Consistency Checklist (<span id="consistencyChecklistCount">0/0</span>)</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <div class="section-kicker" style="margin-bottom:0;">Consistency Checklist (<span id="consistencyChecklistCount">0/0</span>)</div>
+          <button type="button" class="pill-btn" onclick="scrollToMultiHorizon()">Multi-Horizon Targets ↓</button>
+        </div>
+
         <div id="consistencyChecklist"></div>
+
+        <div id="customConsistencyBuilder" class="custom-step-builder">
+          <div class="section-kicker" style="margin-bottom:4px;">New Custom Consistency Item</div>
+          <div style="display:flex; gap:8px;">
+            <input
+              id="customConsistencyInput"
+              class="goal-input"
+              style="margin-top:0;"
+              type="text"
+              placeholder="e.g., 20 mins of deep work before checking feed"
+              onkeydown="if(event.key==='Enter')addCustomConsistencyItem()"
+            />
+            <button class="btn-primary" style="flex:0 0 auto; padding:0 14px;" onclick="addCustomConsistencyItem()">Save</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-dashed" onclick="toggleCustomConsistencyBuilder()">
+          + Create Custom Consistency Item
+        </button>
+
+        <button type="button" class="btn-secondary" style="width:100%; margin-top:8px;" onclick="scrollToMultiHorizon()">
+          Go to Multi-Horizon Targets
+        </button>
       </div>
 
-      <div class="card">
+      <div id="multiHorizonCard" class="card">
         <div class="section-kicker">Multi-Horizon Targets</div>
         <div class="grid-2">
           <div class="horizon-box">
@@ -757,6 +895,7 @@
 
     let state = {
       goal: 'Build unshakeable daily consistency',
+      goalTargetDays: 30,
       streak: 1,
       daily: 'Complete 2 focus sessions',
       weekly: 'Hit 5/7 consistent days',
@@ -764,6 +903,7 @@
       yearly: 'Transform habits & complete major goal',
       consistencyHorizon: 'weekly',
       consistencyChecked: [],
+      customConsistencyItems: [],
       mood: 'Energized',
       bw: false,
       sound: true,
@@ -819,6 +959,48 @@
       renderAll();
     }
 
+    function syncTargetDaysControls() {
+      const days = Math.max(1, Number(state.goalTargetDays) || 30);
+      state.goalTargetDays = days;
+      const presetEl = document.getElementById('goalTargetPreset');
+      const inputEl = document.getElementById('goalTargetDaysInput');
+      inputEl.value = days;
+      const presets = ['7', '14', '21', '30', '60', '90'];
+      presetEl.value = presets.includes(String(days)) ? String(days) : 'custom';
+    }
+
+    function handleTargetPresetChange(val) {
+      if (val === 'custom') {
+        document.getElementById('goalTargetDaysInput').focus();
+        return;
+      }
+      updateGoalTargetDays(Number(val));
+    }
+
+    function updateGoalTargetDays(val) {
+      const parsed = parseInt(val, 10);
+      if (!Number.isNaN(parsed) && parsed >= 1) {
+        state.goalTargetDays = parsed;
+      } else {
+        state.goalTargetDays = 1;
+      }
+      syncTargetDaysControls();
+      persistOnly();
+      renderGoalProgressBar();
+    }
+
+    function renderGoalProgressBar() {
+      const targetDays = Math.max(1, Number(state.goalTargetDays) || 30);
+      const currentDays = Math.max(0, Number(state.streak) || 0);
+      const rawPct = (currentDays / targetDays) * 100;
+      const clampedPct = Math.min(100, Math.round(rawPct));
+      const barPct = Math.min(100, rawPct);
+
+      document.getElementById('centreGoalProgressBar').style.width = `${barPct}%`;
+      document.getElementById('centreGoalProgressLabel').textContent = `${currentDays} / ${targetDays} target days`;
+      document.getElementById('centreGoalProgressPct').textContent = `${clampedPct}%`;
+    }
+
     function loadState() {
       const saved = localStorage.getItem('regainPulsePlayStoreV1');
       if (saved) {
@@ -834,6 +1016,7 @@
       document.getElementById('soundToggle').checked = state.sound;
       document.getElementById('midNoteToggle').checked = state.midNote;
       document.body.classList.toggle('bw-mode', state.bw);
+      syncTargetDaysControls();
       renderAll();
     }
 
@@ -861,31 +1044,63 @@
       const listEl = document.getElementById('consistencyChecklist');
       listEl.innerHTML = '';
 
+      const allConsistencyItems = [
+        ...CONSISTENCY_ITEMS.map((label, idx) => ({ id: 'cons_' + idx, label, custom: false })),
+        ...(state.customConsistencyItems || []).map((label, idx) => ({
+          id: 'cons_custom_' + idx,
+          label,
+          custom: true,
+          customIdx: idx
+        }))
+      ];
+
       let checkedCount = 0;
-      CONSISTENCY_ITEMS.forEach((label, idx) => {
-        const id = 'cons_' + idx;
-        const isDone = state.consistencyChecked.includes(id);
+      allConsistencyItems.forEach((item) => {
+        const isDone = state.consistencyChecked.includes(item.id);
         if (isDone) checkedCount++;
 
         const div = document.createElement('div');
         div.className = 'check-item' + (isDone ? ' done' : '');
-        div.innerHTML = `<input type="checkbox" ${isDone ? 'checked' : ''} /><span>${label}</span>`;
-        div.onclick = () => {
-          if (state.consistencyChecked.includes(id)) {
-            state.consistencyChecked = state.consistencyChecked.filter(x => x !== id);
+        div.style.justifyContent = 'space-between';
+
+        const left = document.createElement('div');
+        left.style.display = 'flex';
+        left.style.alignItems = 'center';
+        left.style.gap = '10px';
+        left.style.flex = '1';
+        left.innerHTML = `<input type="checkbox" ${isDone ? 'checked' : ''} /><span>${item.label}</span>`;
+        left.onclick = () => {
+          if (state.consistencyChecked.includes(item.id)) {
+            state.consistencyChecked = state.consistencyChecked.filter(x => x !== item.id);
           } else {
-            state.consistencyChecked.push(id);
+            state.consistencyChecked.push(item.id);
             playChime(659.25, 0.14);
           }
           persistOnly();
           renderConsistencyTracker();
         };
+
+        div.appendChild(left);
+
+        if (item.custom) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'pill-btn';
+          delBtn.style.textDecoration = 'none';
+          delBtn.textContent = 'Delete';
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            deleteCustomConsistencyItem(item.customIdx);
+          };
+          div.appendChild(delBtn);
+        }
+
         listEl.appendChild(div);
       });
 
-      const total = CONSISTENCY_ITEMS.length;
+      const total = allConsistencyItems.length;
       const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
-      const circumference = 2 * Math.PI * 40; // ~251.33
+      const circumference = 2 * Math.PI * 40;
       const offset = circumference - (pct / 100) * circumference;
 
       const circle = document.getElementById('consistencyRingCircle');
@@ -900,8 +1115,46 @@
           : `You have reached ${pct}% of today’s consistency checks across your ${state.streak}d streak.`;
     }
 
+    function toggleCustomConsistencyBuilder() {
+      const builder = document.getElementById('customConsistencyBuilder');
+      builder.classList.toggle('open');
+      if (builder.classList.contains('open')) {
+        document.getElementById('customConsistencyInput').focus();
+      }
+    }
+
+    function addCustomConsistencyItem() {
+      const input = document.getElementById('customConsistencyInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.customConsistencyItems.push(val);
+      input.value = '';
+      playChime(783.99, 0.15);
+      persistOnly();
+      renderConsistencyTracker();
+    }
+
+    function deleteCustomConsistencyItem(index) {
+      state.customConsistencyItems.splice(index, 1);
+      state.consistencyChecked = state.consistencyChecked.filter(id => !id.startsWith('cons_custom_'));
+      persistOnly();
+      renderConsistencyTracker();
+    }
+
+    function scrollToMultiHorizon() {
+      const goalsTabBtn = document.querySelector('.nav-tab[data-tab="goals"]');
+      switchTab('goals', goalsTabBtn);
+      requestAnimationFrame(() => {
+        const target = document.getElementById('multiHorizonCard');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
     function renderAll() {
       document.getElementById('streakDays').textContent = state.streak;
+      renderGoalProgressBar();
 
       const extraCount = Math.min(BONUS_TASKS.length, Math.max(0, state.streak - 1));
       const tasks = [...BASE_TASKS, ...BONUS_TASKS.slice(0, extraCount)];
