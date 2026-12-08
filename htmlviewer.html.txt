@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4F46E5" />
+  <title>Regain Pulse — Focus & Consistency</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF1F8;
+      --text: #0F172A;
+      --muted: #5A657D;
+      --border: #E2E7F1;
+      --primary: #4F46E5;
+      --primary-soft: #EEF2FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body.bw-mode {
+      filter: grayscale(100%) contrast(1.04);
+      --primary: #111827;
+      --primary-soft: #E5E7EB;
+      --teal: #1F2937;
+      --teal-soft: #F3F4F6;
+      --amber: #374151;
+      --amber-soft: #F3F4F6;
+      --rose: #111827;
+      --rose-soft: #E5E7EB;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand-title, .section-kicker {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.95); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      animation: fadeSlideUp 0.28s ease both;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .goal-banner {
+      background: linear-gradient(135deg, var(--primary-soft), var(--teal-soft));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .goal-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .goal-input:focus, .horizon-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    /* Circular Consistency Tracker */
+    .consistency-ring-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--teal-soft));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .ring-wrapper {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-svg {
+      width: 96px;
+      height: 96px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(79, 70, 229, 0.14);
+      stroke-width: 8;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .ring-pct {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ring-sub {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .consistency-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .consistency-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .consistency-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .target-horizon-select {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .timer-ring-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 4px;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 8px 0;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .btn-dashed {
+      width: 100%;
+      border: 1.5px dashed var(--primary);
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 14px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-dashed:active { transform: scale(0.98); }
+
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.97); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .horizon-box {
+      background: var(--surface-alt);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .horizon-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .horizon-input {
+      width: 100%;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 13px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .check-item.done {
+      background: var(--teal-soft);
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .custom-step-builder {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .custom-step-builder.open {
+      display: block;
+      animation: fadeSlideUp 0.2s ease;
+    }
+
+    .toggle-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toggle-switch-row:last-child { border-bottom: none; }
+
+    .rescue-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 488px;
+      background: var(--text);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      z-index: 90;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
+      display: none;
+    }
+
+    .rescue-toast.show { display: block; animation: fadeSlideUp 0.22s ease; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 60;
+    }
+
+    .nav-tab {
+      flex: 1;
+      max-width: 120px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 0;
+      border-radius: 10px;
+    }
+
+    .nav-tab.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      padding: 20px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+  </style>
+</head>
+<body>
+  <div id="rescueToast" class="rescue-toast">
+    <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; opacity:0.75; font-weight:700;">Distraction Rescue Note</div>
+    <div id="rescueToastText" style="margin-top:4px; font-weight:600;"></div>
+    <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+      <button class="pill-btn" style="background:#FFFFFF; color:#0F172A;" onclick="hideRescueToast()">Back to Focus</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="11" fill="#4F46E5"/>
+          <path d="M10 23L15.5 17.5L19.5 21.5L26 13" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26" cy="13" r="3" fill="#2DD4BF"/>
+        </svg>
+        <div>
+          <div class="brand-title">Regain Pulse</div>
+          <div class="brand-sub" id="streakSubtitle">Streak: <span class="mono-num" id="streakDays">1</span>d consistent</div>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="openSettings()" aria-label="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- TAB 1: FOCUS -->
+    <section id="view-focus" class="view-panel active">
+      <div class="goal-banner">
+        <div class="section-kicker">Centre Goal</div>
+        <input id="centreGoalInput" class="goal-input" type="text" placeholder="What is your core goal right now?" oninput="syncInputs()" />
+      </div>
+
+      <div class="card">
+        <div class="section-kicker">Pomodoro Timer</div>
+        <div class="pill-row">
+          <button class="pill-btn active" data-mins="25" onclick="setTimerPreset(25, this)">Focus 25m</button>
+          <button class="pill-btn" data-mins="5" onclick="setTimerPreset(5, this)">Short Break 5m</button>
+          <button class="pill-btn" data-mins="15" onclick="setTimerPreset(15, this)">Long Break 15m</button>
+        </div>
+        <div class="timer-ring-wrap">
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="action-row">
+            <button class="btn-primary" id="startPauseBtn" onclick="toggleTimer()">Start Session</button>
+            <button class="btn-secondary" onclick="resetTimer()">Reset</button>
+            <button class="btn-secondary" onclick="triggerDistractionRescue()">Distracted!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-kicker">Scaling Consistency Checklist (<span id="checklistCountLabel">0/0</span>)</div>
+        <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">Every consistency day adds an extra step automatically.</p>
+        <div id="scalingChecklist"></div>
+        <button class="btn-secondary" style="width:100%; margin-top:6px;" onclick="incrementStreak()">+ Complete Day & Scale Checklist</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: GOALS -->
+    <section id="view-goals" class="view-panel">
+      <div class="card">
+        <div class="section-kicker">Consistency Progress Toward Target</div>
+        <div class="consistency-ring-card">
+          <div class="ring-wrapper">
+            <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+              <circle id="consistencyRingCircle" class="ring-progress" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+            </svg>
+            <div class="ring-center">
+              <div id="consistencyPercentText" class="ring-pct">0%</div>
+              <div class="ring-sub">Reached</div>
+            </div>
+          </div>
+          <div class="consistency-meta">
+            <div class="consistency-title" id="consistencyTargetTitle">Target Progress</div>
+            <div class="consistency-desc" id="consistencySummaryText">Check off consistent habits below to see how close you are.</div>
+            <label for="consistencyHorizonSelect" style="font-size:11px; font-weight:700; color:var(--muted);">Tracking against: </label>
+            <select id="consistencyHorizonSelect" class="target-horizon-select" onchange="changeConsistencyHorizon(this.value)">
+              <option value="daily">Daily Target</option>
+              <option value="weekly" selected>Weekly Target</option>
+              <option value="monthly">Monthly Target</option>
+              <option value="yearly">Yearly Target</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-kicker">Consistency Checklist (<span id="consistencyChecklistCount">0/0</span>)</div>
+        <div id="consistencyChecklist"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-kicker">Multi-Horizon Targets</div>
+        <div class="grid-2">
+          <div class="horizon-box">
+            <div class="horizon-label">Daily Target</div>
+            <input id="targetDaily" class="horizon-input" type="text" oninput="syncInputs()" />
+          </div>
+          <div class="horizon-box">
+            <div class="horizon-label">Weekly Target</div>
+            <input id="targetWeekly" class="horizon-input" type="text" oninput="syncInputs()" />
+          </div>
+          <div class="horizon-box">
+            <div class="horizon-label">Monthly Target</div>
+            <input id="targetMonthly" class="horizon-input" type="text" oninput="syncInputs()" />
+          </div>
+          <div class="horizon-box">
+            <div class="horizon-label">Yearly Target</div>
+            <input id="targetYearly" class="horizon-input" type="text" oninput="syncInputs()" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: STEPS (ADHD + FRACTURE MODE) -->
+    <section id="view-steps" class="view-panel">
+      <div class="card">
+        <div class="section-kicker">ADHD & Fracture-Safe Micro-Steps</div>
+        <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">Low-friction, zero-strain steps designed for scattered focus and physical recovery.</p>
+        <div id="adhdStepsList"></div>
+
+        <div id="customAdhdBuilder" class="custom-step-builder">
+          <div class="section-kicker" style="margin-bottom:4px;">New Custom ADHD Step</div>
+          <div style="display:flex; gap:8px;">
+            <input
+              id="customAdhdStepInput"
+              class="goal-input"
+              style="margin-top:0;"
+              type="text"
+              placeholder="e.g., Put phone in another room for 5 mins"
+              onkeydown="if(event.key==='Enter')addCustomAdhdStep()"
+            />
+            <button class="btn-primary" style="flex:0 0 auto; padding:0 14px;" onclick="addCustomAdhdStep()">Save</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-dashed" onclick="toggleCustomAdhdBuilder()">
+          + Make Custom ADHD Step
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: MOOD & NOTES -->
+    <section id="view-mood" class="view-panel">
+      <div class="card">
+        <div class="section-kicker">Mood Improviser</div>
+        <div class="pill-row" style="justify-content:flex-start;">
+          <button class="pill-btn active" onclick="setMood('Energized', this)">Energized</button>
+          <button class="pill-btn" onclick="setMood('Scattered', this)">Scattered</button>
+          <button class="pill-btn" onclick="setMood('Low Energy', this)">Low Energy</button>
+          <button class="pill-btn" onclick="setMood('Restless', this)">Restless</button>
+        </div>
+        <div id="moodSuggestion" class="goal-banner" style="margin-bottom:0; font-weight:600;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-kicker">Distraction & Motivation Notes</div>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input
+            id="newNoteInput"
+            class="goal-input"
+            style="margin-top:0;"
+            type="text"
+            placeholder="Write a reminder when distracted or mid-session..."
+            onkeydown="if(event.key==='Enter')addNote()"
+          />
+          <button class="btn-primary" style="flex:0 0 auto; padding:0 14px;" onclick="addNote()">Add</button>
+        </div>
+        <div id="notesList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this)closeSettings()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2>Settings</h2>
+        <button class="btn-secondary" style="padding:6px 12px;" onclick="closeSettings()">Done</button>
+      </div>
+      <div class="toggle-switch-row">
+        <div>
+          <div style="font-weight:700;">Black & White Mode</div>
+          <div style="font-size:12px; color:var(--muted);">High-contrast grayscale for reduced visual stimulation</div>
+        </div>
+        <input type="checkbox" id="bwToggle" onchange="toggleBW(this.checked)" />
+      </div>
+      <div class="toggle-switch-row">
+        <div>
+          <div style="font-weight:700;">Sound Effects</div>
+          <div style="font-size:12px; color:var(--muted);">Gentle Web Audio chimes on timer & check events</div>
+        </div>
+        <input type="checkbox" id="soundToggle" checked onchange="saveState()" />
+      </div>
+      <div class="toggle-switch-row">
+        <div>
+          <div style="font-weight:700;">Mid-Session Motivation Pop-ups</div>
+          <div style="font-size:12px; color:var(--muted);">Show a motivational note every few minutes while running</div>
+        </div>
+        <input type="checkbox" id="midNoteToggle" checked onchange="saveState()" />
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-tab active" data-tab="focus" onclick="switchTab('focus', this)">Focus</button>
+    <button class="nav-tab" data-tab="goals" onclick="switchTab('goals', this)">Goals</button>
+    <button class="nav-tab" data-tab="steps" onclick="switchTab('steps', this)">ADHD Steps</button>
+    <button class="nav-tab" data-tab="mood" onclick="switchTab('mood', this)">Mood & Notes</button>
+  </nav>
+
+  <script>
+    const MOOD_ADVICE = {
+      'Energized': 'Channel high momentum into your top checklist item with a full 25m sprint.',
+      'Scattered': 'Pick just ONE micro-step below and keep tabs/phone out of reach for 10 minutes.',
+      'Low Energy': 'Use a gentle, fracture-friendly step—sit comfortably, breathe, and do a tiny 5m win.',
+      'Restless': 'Take 3 slow breaths, shift posture safely without straining, then start a short timer.'
+    };
+
+    const BASE_TASKS = [
+      'Review centre goal for 60 seconds',
+      'Complete one focused Pomodoro block',
+      'Check off daily target progress'
+    ];
+
+    const BONUS_TASKS = [
+      'Clear workspace clutter within arm reach',
+      'Write a 1-line win for today',
+      'Prep tomorrow’s first micro-step',
+      'Hydrate and rest eyes for 20 seconds',
+      'Review weekly target alignment'
+    ];
+
+    const CONSISTENCY_ITEMS = [
+      'Showed up today even when motivation felt low',
+      'Completed at least one focused block without guilt',
+      'Stayed aligned with my target instead of starting over',
+      'Protected energy & avoided burnout today'
+    ];
+
+    const ADHD_FRACTURE_STEPS = [
+      'Step 1: Sit comfortably in a supportive chair without straining any injured limb',
+      'Step 2: Place water and your book/device within easy reach on a stable surface',
+      'Step 3: Open the book or document to the exact starting page',
+      'Step 4: Read just 10 lines calmly—no rushing',
+      'Step 5: Pause, take one slow breath, and mark this tiny win done'
+    ];
+
+    let state = {
+      goal: 'Build unshakeable daily consistency',
+      streak: 1,
+      daily: 'Complete 2 focus sessions',
+      weekly: 'Hit 5/7 consistent days',
+      monthly: 'Finish core study/project milestone',
+      yearly: 'Transform habits & complete major goal',
+      consistencyHorizon: 'weekly',
+      consistencyChecked: [],
+      mood: 'Energized',
+      bw: false,
+      sound: true,
+      midNote: true,
+      checkedIds: [],
+      adhdCheckedIds: [],
+      customAdhdSteps: [],
+      notes: [
+        'One small step beats zero steps. Return to the current task.',
+        'You do not have to finish everything tonight—just stay present for this block.'
+      ]
+    };
+
+    let totalSeconds = 25 * 60;
+    let timerInterval = null;
+    let noteCounter = 0;
+
+    function playChime(freq = 587.33, duration = 0.16) {
+      if (!state.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function syncInputs() {
+      state.goal = document.getElementById('centreGoalInput').value;
+      state.daily = document.getElementById('targetDaily').value;
+      state.weekly = document.getElementById('targetWeekly').value;
+      state.monthly = document.getElementById('targetMonthly').value;
+      state.yearly = document.getElementById('targetYearly').value;
+      persistOnly();
+      updateConsistencyBannerText();
+    }
+
+    function persistOnly() {
+      state.sound = document.getElementById('soundToggle').checked;
+      state.midNote = document.getElementById('midNoteToggle').checked;
+      localStorage.setItem('regainPulsePlayStoreV1', JSON.stringify(state));
+    }
+
+    function saveState() {
+      syncInputs();
+      renderAll();
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem('regainPulsePlayStoreV1');
+      if (saved) {
+        state = Object.assign(state, JSON.parse(saved));
+      }
+      document.getElementById('centreGoalInput').value = state.goal;
+      document.getElementById('targetDaily').value = state.daily;
+      document.getElementById('targetWeekly').value = state.weekly;
+      document.getElementById('targetMonthly').value = state.monthly;
+      document.getElementById('targetYearly').value = state.yearly;
+      document.getElementById('consistencyHorizonSelect').value = state.consistencyHorizon || 'weekly';
+      document.getElementById('bwToggle').checked = state.bw;
+      document.getElementById('soundToggle').checked = state.sound;
+      document.getElementById('midNoteToggle').checked = state.midNote;
+      document.body.classList.toggle('bw-mode', state.bw);
+      renderAll();
+    }
+
+    function changeConsistencyHorizon(horizon) {
+      state.consistencyHorizon = horizon;
+      persistOnly();
+      renderConsistencyTracker();
+    }
+
+    function updateConsistencyBannerText() {
+      const horizon = state.consistencyHorizon || 'weekly';
+      const labels = {
+        daily: 'Daily Target',
+        weekly: 'Weekly Target',
+        monthly: 'Monthly Target',
+        yearly: 'Yearly Target'
+      };
+      const targetText = (state[horizon] || '').trim();
+      document.getElementById('consistencyTargetTitle').textContent =
+        targetText ? `${labels[horizon]}: ${targetText}` : `${labels[horizon]} Consistency`;
+    }
+
+    function renderConsistencyTracker() {
+      updateConsistencyBannerText();
+      const listEl = document.getElementById('consistencyChecklist');
+      listEl.innerHTML = '';
+
+      let checkedCount = 0;
+      CONSISTENCY_ITEMS.forEach((label, idx) => {
+        const id = 'cons_' + idx;
+        const isDone = state.consistencyChecked.includes(id);
+        if (isDone) checkedCount++;
+
+        const div = document.createElement('div');
+        div.className = 'check-item' + (isDone ? ' done' : '');
+        div.innerHTML = `<input type="checkbox" ${isDone ? 'checked' : ''} /><span>${label}</span>`;
+        div.onclick = () => {
+          if (state.consistencyChecked.includes(id)) {
+            state.consistencyChecked = state.consistencyChecked.filter(x => x !== id);
+          } else {
+            state.consistencyChecked.push(id);
+            playChime(659.25, 0.14);
+          }
+          persistOnly();
+          renderConsistencyTracker();
+        };
+        listEl.appendChild(div);
+      });
+
+      const total = CONSISTENCY_ITEMS.length;
+      const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+      const circumference = 2 * Math.PI * 40; // ~251.33
+      const offset = circumference - (pct / 100) * circumference;
+
+      const circle = document.getElementById('consistencyRingCircle');
+      circle.style.strokeDasharray = circumference.toFixed(1);
+      circle.style.strokeDashoffset = offset.toFixed(1);
+
+      document.getElementById('consistencyPercentText').textContent = `${pct}%`;
+      document.getElementById('consistencyChecklistCount').textContent = `${checkedCount}/${total}`;
+      document.getElementById('consistencySummaryText').textContent =
+        pct === 100
+          ? `100% consistent today (${state.streak}d streak) — strong momentum toward your target!`
+          : `You have reached ${pct}% of today’s consistency checks across your ${state.streak}d streak.`;
+    }
+
+    function renderAll() {
+      document.getElementById('streakDays').textContent = state.streak;
+
+      const extraCount = Math.min(BONUS_TASKS.length, Math.max(0, state.streak - 1));
+      const tasks = [...BASE_TASKS, ...BONUS_TASKS.slice(0, extraCount)];
+      const listEl = document.getElementById('scalingChecklist');
+      listEl.innerHTML = '';
+      let doneCount = 0;
+
+      tasks.forEach((label, idx) => {
+        const id = 'task_' + idx;
+        const isDone = state.checkedIds.includes(id);
+        if (isDone) doneCount++;
+        const div = document.createElement('div');
+        div.className = 'check-item' + (isDone ? ' done' : '');
+        div.innerHTML = `<input type="checkbox" ${isDone ? 'checked' : ''} /><span>${label}</span>`;
+        div.onclick = () => {
+          if (state.checkedIds.includes(id)) {
+            state.checkedIds = state.checkedIds.filter(x => x !== id);
+          } else {
+            state.checkedIds.push(id);
+            playChime(659.25, 0.14);
+          }
+          persistOnly();
+          renderAll();
+        };
+        listEl.appendChild(div);
+      });
+
+      document.getElementById('checklistCountLabel').textContent = `${doneCount}/${tasks.length}`;
+
+      renderConsistencyTracker();
+
+      const adhdEl = document.getElementById('adhdStepsList');
+      const allAdhdSteps = [
+        ...ADHD_FRACTURE_STEPS.map((text, idx) => ({ id: 'adhd_base_' + idx, text, custom: false })),
+        ...state.customAdhdSteps.map((text, idx) => ({ id: 'adhd_custom_' + idx, text, custom: true, customIdx: idx }))
+      ];
+
+      adhdEl.innerHTML = '';
+      allAdhdSteps.forEach((step) => {
+        const isDone = state.adhdCheckedIds.includes(step.id);
+        const row = document.createElement('div');
+        row.className = 'check-item' + (isDone ? ' done' : '');
+        row.style.justifyContent = 'space-between';
+
+        const left = document.createElement('div');
+        left.style.display = 'flex';
+        left.style.alignItems = 'center';
+        left.style.gap = '10px';
+        left.style.flex = '1';
+        left.innerHTML = `<input type="checkbox" ${isDone ? 'checked' : ''} /><span>${step.text}</span>`;
+        left.onclick = () => {
+          if (state.adhdCheckedIds.includes(step.id)) {
+            state.adhdCheckedIds = state.adhdCheckedIds.filter(x => x !== step.id);
+          } else {
+            state.adhdCheckedIds.push(step.id);
+            playChime(659.25, 0.14);
+          }
+          persistOnly();
+          renderAll();
+        };
+
+        row.appendChild(left);
+
+        if (step.custom) {
+          const delBtn = document.createElement('button');
+          delBtn.className = 'pill-btn';
+          delBtn.style.textDecoration = 'none';
+          delBtn.textContent = 'Delete';
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            deleteCustomAdhdStep(step.customIdx);
+          };
+          row.appendChild(delBtn);
+        }
+
+        adhdEl.appendChild(row);
+      });
+
+      document.getElementById('moodSuggestion').textContent = `${state.mood}: ${MOOD_ADVICE[state.mood] || ''}`;
+
+      const notesEl = document.getElementById('notesList');
+      notesEl.innerHTML = state.notes.map((n, i) => `
+        <div class="check-item" style="justify-content:space-between;">
+          <span>${n}</span>
+          <button class="pill-btn" onclick="deleteNote(${i})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCustomAdhdBuilder() {
+      const builder = document.getElementById('customAdhdBuilder');
+      builder.classList.toggle('open');
+      if (builder.classList.contains('open')) {
+        document.getElementById('customAdhdStepInput').focus();
+      }
+    }
+
+    function addCustomAdhdStep() {
+      const input = document.getElementById('customAdhdStepInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.customAdhdSteps.push(val);
+      input.value = '';
+      playChime(783.99, 0.15);
+      persistOnly();
+      renderAll();
+    }
+
+    function deleteCustomAdhdStep(index) {
+      state.customAdhdSteps.splice(index, 1);
+      state.adhdCheckedIds = state.adhdCheckedIds.filter(id => !id.startsWith('adhd_custom_'));
+      persistOnly();
+      renderAll();
+    }
+
+    function incrementStreak() {
+      state.streak += 1;
+      state.checkedIds = [];
+      state.consistencyChecked = [];
+      playChime(783.99, 0.2);
+      persistOnly();
+      renderAll();
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + tabName).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+
+    function toggleBW(enabled) {
+      state.bw = enabled;
+      document.body.classList.toggle('bw-mode', enabled);
+      persistOnly();
+    }
+
+    function setTimerPreset(mins, btn) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('startPauseBtn').textContent = 'Start Session';
+      document.querySelectorAll('.pill-btn[data-mins]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      totalSeconds = mins * 60;
+      updateTimerText();
+    }
+
+    function updateTimerText() {
+      const m = Math.floor(totalSeconds / 60);
+      const s = totalSeconds % 60;
+      document.getElementById('timerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('startPauseBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume';
+        return;
+      }
+      btn.textContent = 'Pause';
+      playChime(523.25, 0.14);
+      timerInterval = setInterval(() => {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          updateTimerText();
+          if (state.midNote && totalSeconds > 0 && totalSeconds % 300 === 0) {
+            noteCounter++;
+            showRescueToast(state.notes[noteCounter % state.notes.length] || 'Keep going—one step at a time.');
+          }
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = 'Start Session';
+          playChime(880, 0.28);
+          showRescueToast('Session complete! Take a calm breather.');
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('startPauseBtn').textContent = 'Start Session';
+      const active = document.querySelector('.pill-btn[data-mins].active');
+      const mins = active ? Number(active.dataset.mins) : 25;
+      totalSeconds = mins * 60;
+      updateTimerText();
+    }
+
+    function triggerDistractionRescue() {
+      playChime(440, 0.15);
+      const msg = state.notes[Math.floor(Math.random() * state.notes.length)] || 'Refocus gently on your current step.';
+      showRescueToast(msg);
+    }
+
+    function showRescueToast(text) {
+      document.getElementById('rescueToastText').textContent = text;
+      document.getElementById('rescueToast').classList.add('show');
+    }
+
+    function hideRescueToast() {
+      document.getElementById('rescueToast').classList.remove('show');
+    }
+
+    function setMood(mood, btn) {
+      state.mood = mood;
+      btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      persistOnly();
+      renderAll();
+    }
+
+    function addNote() {
+      const input = document.getElementById('newNoteInput');
+      const val = input.value.trim();
+      if (!val) return;
+      state.notes.unshift(val);
+      input.value = '';
+      persistOnly();
+      renderAll();
+    }
+
+    function deleteNote(index) {
+      state.notes.splice(index, 1);
+      persistOnly();
+      renderAll();
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    loadState();
+  </script>
+</body>
+</html>

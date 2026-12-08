@@ -1,0 +1,18 @@
+PLAY STORE SUBMISSION CHECKLIST — REGAIN PULSE
+============================================
+
+1. Host the `web/` folder over HTTPS (e.g., GitHub Pages at https://<username>.github.io/regain-pulse/).
+   - Ensure `index.html`, `manifest.json`, `sw.js`, `icon-192.png`, and `icon-512.png` are at the root of your published URL.
+   - Move `.well-known-assetlinks.json` into `web/.well-known/assetlinks.json` on your host so Digital Asset Links verifies your package (`com.regainpulse.app`).
+
+2. Generate a signed release keystore (.jks) in Android Studio (`Build -> Generate Signed Bundle / APK -> Android App Bundle (.aab)`):
+   - Keep the keystore and passwords safely backed up (Google Play App Signing also protects your release key).
+   - Run `keytool -list -v -keystore your-release.jks` to get your SHA-256 fingerprint and paste it into `assetlinks.json`.
+
+3. Google Play Console requirements:
+   - App icon: 512x512 PNG (`play-store-assets/app-icon-512.png` included).
+   - Feature graphic: 1024x500 PNG (create in Canva/Figma using your brand colors).
+   - Phone screenshots: At least 2 screenshots (16:9 or 9:16, min 320px, max 3840px).
+   - Privacy Policy URL: Required in Play Console (even if data is stored locally in `localStorage`).
+   - Data Safety & Content Rating questionnaires completed in Play Console.
+   - Upload the signed `.aab` (Android App Bundle) to Internal Testing -> Closed/Open Testing -> Production.
